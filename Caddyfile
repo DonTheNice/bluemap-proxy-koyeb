@@ -1,0 +1,20 @@
+# Koyeb sets $PORT for your container. Bind Caddy to it.
+:{$PORT} {
+    # Reverse proxy to your BlueMap host and port
+    reverse_proxy 45.136.141.87:25017 {
+        # Ensure compatibility with simple HTTP upstreams
+        transport http {
+            versions h1
+        }
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+    }
+    # Optional: basic security headers for the proxied app
+    header {
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
